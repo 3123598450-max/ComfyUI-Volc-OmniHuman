@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.dpapi
+.env*
+*.tmp
+*.csv
+*.mp3
+*.mp4
+tasks/
+.venv/

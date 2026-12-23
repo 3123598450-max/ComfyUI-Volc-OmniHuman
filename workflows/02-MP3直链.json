@@ -1,0 +1,345 @@
+{
+  "id": "501827a9-ac17-45c3-9b6f-7cf4ad1be1c6",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        350,
+        408
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      },
+      "title": "01   人物图片",
+      "color": "#234754",
+      "bgcolor": "#1a303b"
+    },
+    {
+      "id": 4,
+      "type": "VolcOmniHuman20",
+      "pos": [
+        760,
+        0
+      ],
+      "size": [
+        392,
+        500
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "watermark",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "watermark"
+          },
+          "link": null
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "widget": {
+            "name": "task_id"
+          },
+          "link": null
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 1
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "视频",
+          "type": "VIDEO",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "任务 ID",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VolcOmniHuman20"
+      },
+      "widgets_values": [
+        "MP3 直链 · 读取本机配置",
+        "固定镜头。人物面向观众自然说话，先微笑点头，接着抬手示意，最后放下手。",
+        true,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "mode": "MP3 直链 · 读取本机配置",
+        "prompt": "固定镜头。人物面向观众自然说话，先微笑点头，接着抬手示意，最后放下手。",
+        "watermark": true,
+        "task_id": "",
+        "negative_prompt": ""
+      },
+      "color": "#4a3869",
+      "bgcolor": "#2d2541",
+      "title": "OmniHuman 2.0 · MP3 直链"
+    },
+    {
+      "id": 5,
+      "type": "SaveVideo",
+      "pos": [
+        1210,
+        0
+      ],
+      "size": [
+        380,
+        500
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 3
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "video/VolcOmniHuman/Avatar",
+        "mp4",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/VolcOmniHuman/Avatar",
+        "format": "mp4",
+        "format.codec": "auto",
+        "codec": "auto"
+      },
+      "title": "成片 · MP4",
+      "color": "#225243",
+      "bgcolor": "#19372f"
+    },
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        405,
+        165
+      ],
+      "size": [
+        286,
+        234
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "### 运行前请检查\n\n上传你有权使用的图片。双击插件里的「配置火山引擎.cmd」，填写自己的 AK 和 SK。\n\n填写可访问的 HTTPS MP3 直链。将使用整段录音。"
+      ],
+      "widgets_values_named": {
+        "text": "### 运行前请检查\n\n上传你有权使用的图片。双击插件里的「配置火山引擎.cmd」，填写自己的 AK 和 SK。\n\n填写可访问的 HTTPS MP3 直链。将使用整段录音。"
+      },
+      "color": "#2d394b",
+      "bgcolor": "#182330",
+      "title": "首次配置"
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "pos": [
+        760,
+        567
+      ],
+      "size": [
+        392,
+        210
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "### 使用火山账户额度\n\n确认后才上传并提交。使用直链时，左侧音频截取无效。\n\n**中断后**　复制控制台或本机 tasks 文件夹中的任务 ID，填入上方续查框再运行。新建前请清空 ID。\n\n成片目录　output/video/VolcOmniHuman/"
+      ],
+      "widgets_values_named": {
+        "text": "### 使用火山账户额度\n\n确认后才上传并提交。使用直链时，左侧音频截取无效。\n\n**中断后**　复制控制台或本机 tasks 文件夹中的任务 ID，填入上方续查框再运行。新建前请清空 ID。\n\n成片目录　output/video/VolcOmniHuman/"
+      },
+      "color": "#493d30",
+      "bgcolor": "#2e2922",
+      "title": "任务与计费"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      4,
+      4,
+      "IMAGE"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.74,
+      "offset": [
+        75,
+        155
+      ]
+    }
+  },
+  "version": 0.4
+}
